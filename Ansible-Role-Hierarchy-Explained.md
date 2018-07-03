@@ -38,3 +38,57 @@ The Role Test Playbook
   roles:
      - { role: roletest }
 ```
+
+Running the playbook, In the first example the **first** variable is loaded from the **roletest/vars/main.yml** file
+```
+[ansible@controller opt]$ ansible-playbook roletest.yml 
+TASK [roletest : debug] *****************************************************************************************
+ok: [localhost] => {
+    "msg": "coming from vars main"
+}
+
+PLAY RECAP ******************************************************************************************************
+localhost                  : ok=2    changed=0    unreachable=0    failed=0 
+```
+
+Now remove this variable **first** from the **roletest/vars/main.yml** file and re-run the playbook 
+
+This time variable is picked from **roletest/defualt/main.yml**
+
+```
+TASK [roletest : debug] *****************************************************************************************
+ok: [localhost] => {
+    "msg": "coming default main"
+}
+```
+
+## Overriding Property 
+
+create variable **first** in the **group_vars/all.yml ** and re-run the Playbook 
+```
+[ansible@controller opt]$ cat group_vars/all.yml 
+first: "Inside groupvar"
+```
+
+On the Playbook run this property is overridden 
+
+```
+TASK [roletest : debug] *****************************************************************************************
+ok: [localhost] => {
+    "msg": "coming from groupvar"
+}
+```
+
+### Placing This property in the Inventory Hosts 
+```
+[local]
+localhost first="Coming from Inventroy"
+```
+Run the Ansible Playbook you will be notice inventory property is given with max priority
+```
+TASK [roletest : debug] *****************************************************************************************
+ok: [localhost] => {
+    "msg": "Coming from the Inventory"
+}
+```
+
