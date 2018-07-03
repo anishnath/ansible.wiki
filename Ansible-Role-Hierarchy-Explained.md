@@ -11,9 +11,19 @@ Ansible supports property hierarchy, the ansible variable can be overwritten if 
 * If roles/roletest/defaults/main.yml exists, variables listed therein will be added to the play
 * If roles/roletest/meta/main.yml exists, any role dependencies listed therein will be added to the list of roles
 
-[Ansible Roles](https://8gwifi.org/docs/img/ansible-roles.png)
-**Lets Begin the Test **
+![Ansible Roles](https://8gwifi.org/docs/img/ansible-roles.png)
 
+
+**Lets Begin the Test**
+first create the directory structure used in this example
+
+```
+mkdir -p roles/roletest/tasks/
+mkdir -p roles/roletest/vars/
+mkdir -p roles/roletest/handlers/
+mkdir -p roles/roletest/defaults/
+mkdir -p group_vars/
+```
 
 To begin this test, first we define an ansible variable **first** in the **roletest/defaults/main.yml**  and in the **roletest/vars/main.yml **
 
@@ -92,7 +102,7 @@ ok: [localhost] => {
 ```
 
 ### overriding all property 
-In this example we will be passing the variable in the Ansible main playbook run file **roletest.yml **
+In this example we will be passing the **first** variable in the Ansible main playbook run file **roletest.yml**
 
 ```
 [ansible@controller opt]$ cat roletest.yml 
@@ -110,4 +120,3 @@ ok: [localhost] => {
     "msg": "Coming from Main run"
 }
 ```
-
