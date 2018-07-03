@@ -11,7 +11,9 @@ Ansible supports property hierarchy, the ansible variable can be overwritten if 
 * If roles/roletest/defaults/main.yml exists, variables listed therein will be added to the play
 * If roles/roletest/meta/main.yml exists, any role dependencies listed therein will be added to the list of roles
 
-Lets Begin the Test 
+**Lets Begin the Test **
+
+To begin this test, first we define an ansible variable **first** in the **roletest/defaults/main.yml**  and in the **roletest/vars/main.yml **
 
 ```
 [ansible@controller roles]$ cat roletest/defaults/main.yml 
@@ -21,7 +23,7 @@ first: 'coming from vars main'
 [ansible@controller roles]$ 
 ```
 
-The tasks/main.yml file 
+The tasks/main.yml file, very basic definition debugging the ansible variable **first** from where it's picking 
 ```
 [ansible@controller roles]$ cat roletest/tasks/main.yml 
 ---
@@ -29,26 +31,21 @@ The tasks/main.yml file
       msg: "{{first}}"
 ```
 
-The Role Test Playbook 
+The sample **roletest** test Playbook run file
 ```
 [ansible@controller opt]$ cat roletest.yml 
 - hosts: localhost
-  vars:
-     - first: "Coming from Main"
   roles:
      - { role: roletest }
 ```
 
-Running the playbook, In the first example the **first** variable is loaded from the **roletest/vars/main.yml** file
+Running the playbook, In the first example the **first** variable is loaded from the **roletest/vars/main.yml** file, since the **tasks/main.yml** doesn't contain any **first** variable
 ```
 [ansible@controller opt]$ ansible-playbook roletest.yml 
 TASK [roletest : debug] *****************************************************************************************
 ok: [localhost] => {
     "msg": "coming from vars main"
 }
-
-PLAY RECAP ******************************************************************************************************
-localhost                  : ok=2    changed=0    unreachable=0    failed=0 
 ```
 
 Now remove this variable **first** from the **roletest/vars/main.yml** file and re-run the playbook 
@@ -93,7 +90,7 @@ ok: [localhost] => {
 ```
 
 ### overriding all property 
-In this example we will be passing the variable in the Ansible main 
+In this example we will be passing the variable in the Ansible main playbook run file **roletest.yml **
 
 ```
 [ansible@controller opt]$ cat roletest.yml 
@@ -104,10 +101,11 @@ In this example we will be passing the variable in the Ansible main
      - { role: roletest }
 ```
 
-After running the Playbook, this sensible variable **first** has picked up the Max priority 
+After running the Playbook, this ansible variable **first** has picked up **the Max priority** 
 ```
 TASK [roletest : debug] *****************************************************************************************
 ok: [localhost] => {
     "msg": "Coming from Main run"
 }
 ```
+
