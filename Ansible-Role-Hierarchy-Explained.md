@@ -15,6 +15,7 @@ Ansible supports property hierarchy, the ansible variable can be overwritten if 
 
 
 **Lets Begin the Test**
+
 first create the directory structure used in this example
 
 ```
@@ -35,7 +36,7 @@ first: 'coming from vars main'
 [ansible@controller roles]$ 
 ```
 
-The tasks/main.yml file, very basic definition debugging the ansible variable **first** from where it's picking 
+The tasks/main.yml file, a very basic definition with debugging tasks the ansible variable **first** from where it's picking 
 ```
 [ansible@controller roles]$ cat roletest/tasks/main.yml 
 ---
@@ -79,7 +80,7 @@ create variable **first** in the **group_vars/all.yml ** and re-run the Playbook
 first: "Inside groupvar"
 ```
 
-On the Playbook run this property is overridden 
+On the Playbook run this property is overridden by group variable
 
 ```
 TASK [roletest : debug] *****************************************************************************************
@@ -93,7 +94,7 @@ ok: [localhost] => {
 [local]
 localhost first="Coming from Inventroy"
 ```
-Run the Ansible Playbook you will be notice inventory property is given with max priority
+Run the Ansible Playbook you will be notice inventory property is given with max priority from group variable
 ```
 TASK [roletest : debug] *****************************************************************************************
 ok: [localhost] => {
@@ -121,7 +122,7 @@ ok: [localhost] => {
 }
 ```
 
-At the begining we have told variable placed in tasks/main.yml will have the MAX preferences, Now we this ansible variable **first** at **HOST_VARIABLE** , **GROUP_VARS**, **defaults** and **vars**
+At the begining we have told variable placed in **tasks/main.yml** will have the **MAX** preferences, Now this ansible variable **first** is defined as **HOST_VARIABLE** , **GROUP_VARS**, **defaults** and **vars**
 
 Modifying the file **tasks/main.yml** and including the variable file **myvar.yml**
 ```
@@ -132,7 +133,9 @@ Modifying the file **tasks/main.yml** and including the variable file **myvar.ym
       msg: "{{first}}"
 ```
 
-Place this file **myvar.yml** under **roleest/vars/** and run the playbook 
+Place this file **myvar.yml** under **roletest/vars/** and run the playbook 
+
+The sample Content of the file
 ```
 [ansible@controller opt]$ cat roles/roletest/vars/myvar.yml 
 first: 'THIS ALWAYS GIVE FIRST PRIORITY'
@@ -144,3 +147,5 @@ ok: [localhost] => {
     "msg": "THIS ALWAYS GIVE FIRST PRIORITY"
 }
 ```
+
+Thanks for reading, Consider [Paypal](https://www.paypal.me/8gwifi/1)
