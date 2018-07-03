@@ -92,3 +92,22 @@ ok: [localhost] => {
 }
 ```
 
+### overriding all property 
+In this example we will be passing the variable in the Ansible main 
+
+```
+[ansible@controller opt]$ cat roletest.yml 
+- hosts: localhost
+  vars:
+     - first: "Coming from Main run"
+  roles:
+     - { role: roletest }
+```
+
+After running the Playbook, this sensible variable **first** has picked up the Max priority 
+```
+TASK [roletest : debug] *****************************************************************************************
+ok: [localhost] => {
+    "msg": "Coming from Main run"
+}
+```
