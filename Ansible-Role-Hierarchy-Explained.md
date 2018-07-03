@@ -120,3 +120,27 @@ ok: [localhost] => {
     "msg": "Coming from Main run"
 }
 ```
+
+At the begining we have told variable placed in tasks/main.yml will have the MAX preferences, Now we this ansible variable **first** at **HOST_VARIABLE** , **GROUP_VARS**, **defaults** and **vars**
+
+Modifying the file **tasks/main.yml** and including the variable file **myvar.yml**
+```
+[ansible@controller opt]$ cat roles/roletest/tasks/main.yml 
+---
+  - include_vars: myvar.yml
+  - debug:
+      msg: "{{first}}"
+```
+
+Place this file **myvar.yml** under **roleest/vars/** and run the playbook 
+```
+[ansible@controller opt]$ cat roles/roletest/vars/myvar.yml 
+first: 'THIS ALWAYS GIVE FIRST PRIORITY'
+```
+
+```
+TASK [roletest : debug] *****************************************************************************************
+ok: [localhost] => {
+    "msg": "THIS ALWAYS GIVE FIRST PRIORITY"
+}
+```
