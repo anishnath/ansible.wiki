@@ -23,6 +23,15 @@ SUDO password[defaults to SSH password]:
 }
 ```
 
+Once the sshagent is setup for on the next ansible run connection password and priviledge escalaltion option is not required
+
+```
+ [ansible@controller ~]$ ansible -m ping all 
+172.16.9.4 | SUCCESS => {
+    "changed": false, 
+    "ping": "pong"
+}
+```
 ***
 
 **Using ansilbe-playbook to automate the both SSH and SUDO Password**
