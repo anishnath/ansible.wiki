@@ -1,1 +1,1 @@
-http://releases.ansible.com/awx/setup/
+Ansible[Ansible Notes](https://8gwifi.org/docs/ansible-manage-system-users.jsp)
