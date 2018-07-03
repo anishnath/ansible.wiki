@@ -3,7 +3,7 @@ Ref : [Ansible Roles](https://8gwifi.org)
 
 Ansible supports property hierarchy, the ansible variable can be overwritten if the following condition mataches
 
-### Typical Order of Execution is 
+### Ansible Order of Execution is 
 
 * If roles/roletest/tasks/main.yml exists, tasks listed therein will be added to the play
 * If roles/roletest/handlers/main.yml exists, handlers listed therein will be added to the play
@@ -11,7 +11,9 @@ Ansible supports property hierarchy, the ansible variable can be overwritten if 
 * If roles/roletest/defaults/main.yml exists, variables listed therein will be added to the play
 * If roles/roletest/meta/main.yml exists, any role dependencies listed therein will be added to the list of roles
 
+[Ansible Roles](https://8gwifi.org/docs/img/ansible-roles.png)
 **Lets Begin the Test **
+
 
 To begin this test, first we define an ansible variable **first** in the **roletest/defaults/main.yml**  and in the **roletest/vars/main.yml **
 
@@ -61,7 +63,7 @@ ok: [localhost] => {
 
 ## Overriding Property 
 
-create variable **first** in the **group_vars/all.yml ** and re-run the Playbook 
+create variable **first** in the **group_vars/all.yml ** and re-run the Playbook (Group Variable)
 ```
 [ansible@controller opt]$ cat group_vars/all.yml 
 first: "Inside groupvar"
@@ -76,7 +78,7 @@ ok: [localhost] => {
 }
 ```
 
-### Placing This property in the Inventory Hosts 
+### Placing This property in the Inventory Hosts (Host Variables)
 ```
 [local]
 localhost first="Coming from Inventroy"
