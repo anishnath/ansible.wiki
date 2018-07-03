@@ -27,7 +27,7 @@ SUDO password[defaults to SSH password]:
 
 **Using ansilbe-playbook to automate the both SSH and SUDO Password**
 
-Define the Ansible variable (**Unsafe mode **) in the **group_vars/all.yml**
+Define the Ansible variable (**Unsafe mode**) in the **group_vars/all.yml**
 * ansible_ssh_pass
 * ansible_become_pass
 
